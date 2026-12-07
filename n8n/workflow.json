@@ -1,0 +1,47 @@
+{
+  "name": "NEXUS_AI_DAY12_CODE_INTELLIGENCE",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nexus-code-report",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "11111111-1111-1111-1111-111111111111",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "nexus-code-report"
+    },
+    {
+      "parameters": {
+        "jsCode": "const report = $json.body || $json;\n\nreturn [{\n  json: {\n    project: \"NEXUS AI Day 12\",\n    filename: report.filename || \"unknown\",\n    language: report.language || \"unknown\",\n    timestamp: new Date().toISOString(),\n    static_analysis: report.static_analysis || {},\n    ai_analysis: report.ai_analysis || \"\",\n    status: \"ANALYZED\"\n  }\n}];"
+      },
+      "id": "22222222-2222-2222-2222-222222222222",
+      "name": "Format Analysis",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"status\": \"success\",\n  \"message\": \"NEXUS AI report received\"\n}",
+        "options": {}
+      },
+      "id": "33333333-3333-3333-3333-333333333333",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [480, 0]
+    }
+  ],
+  "connections": {
+    "Webhook": { "main": [[{ "node": "Format Analysis", "type": "main", "index": 0 }]] },
+    "Format Analysis": { "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": {}
+}

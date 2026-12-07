@@ -1,0 +1,20 @@
+[
+    {
+        "timestamp": "2026-12-07T12:38:08.023466",
+        "filename": "sample.py",
+        "language": "python",
+        "task": "Full code review",
+        "quality_score": 100,
+        "json_report": "20261207_123808_sample.py.json",
+        "txt_report": "20261207_123808_sample.py.txt"
+    },
+    {
+        "timestamp": "2026-12-07T12:47:14.515576",
+        "filename": "sample.py",
+        "language": "python",
+        "task": "Full code review",
+        "quality_score": 100,
+        "json_report": "20261207_124714_sample.py.json",
+        "txt_report": "20261207_124714_sample.py.txt"
+    }
+]

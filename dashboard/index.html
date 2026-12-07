@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS AI Code Intelligence</title>
+    <link rel="stylesheet" href="/dashboard/style.css">
+</head>
+<body>
+    <header>
+        <h1>⚡ NEXUS AI</h1>
+        <p>Code Intelligence Agent</p>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>Source Code Analyzer</h2>
+
+            <label>Select Language</label>
+            <select id="language">
+                <option value="python">Python</option>
+                <option value="javascript">JavaScript</option>
+                <option value="java">Java</option>
+                <option value="cpp">C++</option>
+                <option value="c">C</option>
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+            </select>
+
+            <label>File Name</label>
+            <input id="filename" value="sample.py" placeholder="File name">
+
+            <label>Choose Analysis</label>
+            <select id="task">
+                <option value="Full code review">Full Code Review</option>
+                <option value="Find bugs and errors">Bug Detection</option>
+                <option value="Explain every function">Code Explanation</option>
+                <option value="Suggest performance improvements">Code Optimization</option>
+                <option value="Identify security vulnerabilities">Security Review</option>
+            </select>
+
+            <label>Upload a file (optional)</label>
+            <input type="file" id="fileInput" accept=".py,.js,.java,.c,.cpp,.html,.css,.txt">
+
+            <label>Enter Your Source Code</label>
+            <textarea id="code" placeholder="Paste your code here..."></textarea>
+
+            <button id="analyzeBtn" onclick="analyzeCode()">Analyze Code</button>
+            <p id="status"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Analysis Results</h2>
+            <div id="summary" class="summary"></div>
+            <div id="downloads" class="downloads"></div>
+            <pre id="result">Your analysis will appear here...</pre>
+        </section>
+
+        <section class="panel full">
+            <h2>History</h2>
+            <div id="history">No analyses yet.</div>
+        </section>
+    </main>
+
+    <script src="/dashboard/script.js"></script>
+</body>
+</html>
